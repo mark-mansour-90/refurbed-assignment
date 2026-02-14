@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Browse refurbed products with search, filters, price range and bestsellers." />
+  <title>Product Listing</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <div class="page">
+      <!-- Top search -->
+      <header class="topbar">
+        <div class="searchWrap">
+          <div class="searchIcon" aria-hidden="true">🔍</div>
+          <label for="searchInput" class="srOnly">Search products</label>
+          <input id="searchInput" class="searchInput" type="search" placeholder="Search products..." autocomplete="off" />
+        </div>
+        <div id="cacheMeta" class="cacheMeta" aria-live="polite"></div>
+      </header>
+
+      <div class="layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+          <section class="filtersCard" aria-label="Filters">
+            <div class="filtersTitle">Filters</div>
+
+            <div class="filtersSection">
+              <div class="filtersLabel">Category</div>
+              <label for="categorySmartphones" class="checkRow"><input id="categorySmartphones" type="checkbox" disabled /> Smartphones</label>
+              <label for="categoryTablets" class="checkRow"><input id="categoryTablets" type="checkbox" disabled /> Tablets</label>
+              <label for="categoryLaptops" class="checkRow"><input id="categoryLaptops" type="checkbox" disabled /> Laptops</label>
+              <label for="categoryAccessories" class="checkRow"><input id="categoryAccessories" type="checkbox" disabled /> Accessories</label>
+            </div>
+
+            <div class="filtersSection">
+              <div class="filtersLabel">Price Range</div>
+
+              <div class="rangeFilter">
+                <div class="rangeTrack"></div>
+                <div id="rangeFill" class="rangeFill"></div>
+                <label class="srOnly" for="rangeMin">Minimum price</label>
+                <input id="rangeMin" type="range" min="0" max="5000" step="50" />
+                <label class="srOnly" for="rangeMax">Maximum price</label>
+                <input id="rangeMax" type="range" min="0" max="5000" step="50" />
+              </div>
+
+              <div class="minMaxRow">
+                <div>
+                  <div class="minMaxLabel">Minimum:</div>
+                  <div id="minPriceLabel" class="minMaxValue">€0</div>
+                </div>
+                <div class="maxLabelDiv">
+                  <div class="minMaxLabel">Maximum:</div>
+                  <div id="maxPriceLabel" class="minMaxValue">€5000</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="filtersSection">
+              <div class="filtersLabel">Brand</div>
+              <label for="brandApple" class="checkRow"><input id="brandApple" type="checkbox" disabled /> Apple</label>
+              <label for="brandSamsung" class="checkRow"><input id="brandSamsung" type="checkbox" disabled /> Samsung</label>
+              <label for="brandGoogle" class="checkRow"><input id="brandGoogle" type="checkbox" disabled /> Google</label>
+              <label for="brandXiaomi" class="checkRow"><input id="brandXiaomi" type="checkbox" disabled /> Xiaomi</label>
+            </div>
+
+            <div class="filtersSection">
+              <div class="filtersLabel">Condition</div>
+              <label for="conditionNew" class="checkRow"><input id="conditionNew" type="checkbox" disabled /> New</label>
+              <label for="conditionRefurbished" class="checkRow"><input id="conditionRefurbished" type="checkbox" disabled /> Refurbished</label>
+              <label for="conditionUsed" class="checkRow"><input id="conditionUsed" type="checkbox" disabled /> Used</label>
+            </div>
+
+            <div class="filtersSection">
+              <label for="colorSelect" class="inlineField">
+                <span class="filtersLabel">Color</span>
+                <select id="colorSelect" class="select">
+                  <option value="">All</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="filtersSection">
+              <label for="bestsellerToggle" class="checkRow checkRow--active">
+                <input id="bestsellerToggle" type="checkbox" />
+                Bestseller
+              </label>
+            </div>
+
+            <div class="filtersSection">
+              <label for="sortSelect" class="inlineField">
+                <span class="filtersLabel">Sort</span>
+                <select id="sortSelect" class="select">
+                  <option value="">Name</option>
+                  <option value="popularity_desc">Popularity ↓</option>
+                  <option value="popularity_asc">Popularity ↑</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="filtersSection">
+              <button id="resetBtn" class="btn btn--ghost" type="button">Clear all filters</button>
+            </div>
+          </section>
+        </aside>
+
+        <!-- Content -->
+        <main class="content">
+          <div class="contentHeader">
+            <div id="resultsMeta" class="resultsMeta" aria-live="polite"></div>
+            <div id="errorBox" class="error" role="alert" hidden></div>
+          </div>
+
+          <section aria-label="Products">
+            <div id="grid" class="grid" role="list"></div>
+
+            <div id="emptyState" class="empty" hidden>
+              <div class="emptyIcon" aria-hidden="true">📦</div>
+              <div class="emptyTitle">No products found</div>
+              <div class="emptyText">
+                We couldn't find any products matching your current filters.<br />
+                Try adjusting your search criteria.
+              </div>
+              <button id="emptyClearBtn" class="btn btn--ghost" type="button">Clear all filters</button>
+            </div>
+
+            <div class="footer">
+              <button id="loadMoreBtn" class="btn btn--load" type="button">Load more</button>
+              <div id="loading" class="loading" hidden>Loading…</div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
